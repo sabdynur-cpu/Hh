@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CPD — Полицейский департамент RPM South</title>
+<meta name='description' content='CPD — полицейский департамент штата RPM South. Отделы, система званий, радиокоды, набор в ряды, приём заявлений и жалоб.'>
+<meta name='theme-color' content='#0a0e16'>
+<meta property='og:type' content='website'>
+<meta property='og:title' content='CPD — Полицейский департамент RPM South'>
+<meta property='og:description' content='Служим, защищаем, поддерживаем порядок. Отделы, звания, набор и приём обращений.'>
+<meta property='og:locale' content='ru_RU'>
+<meta name='twitter:card' content='summary'>
+<link rel='icon' href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 36%22%3E%3Cpath d=%22M15 1l13 4.5v11c0 9-5.5 15-13 18.5C7.5 31.5 2 25.5 2 16.5v-11z%22 fill=%22%232f6bff%22 stroke=%22%23ffc21a%22 stroke-width=%222%22/%3E%3Cpath d=%22M15 9l2.2 4.6 5 .7-3.6 3.5.9 5L15 20.4 10.5 22.8l.9-5-3.6-3.5 5-.7z%22 fill=%22%23ffc21a%22/%3E%3C/svg%3E'>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('cpd-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})()</script>
+<noscript><style>#view-reports[hidden]{display:block!important}</style></noscript>
+<meta name="claude:search" content="Сайт вымышленного полицейского департамента CPD штата RPM South для ролевого сервера. Стиль диспетчерского терминала и оперативных дел: тёмный графит, жёлтая оградительная лента, мигалки красно-синего цвета, печатающийся терминал, штампы на делах, радио-коды с карточками-перевёртышами и квизом, карьерная карта званий, досье отделов, вкладка заявлений с черновиками, чек-лист вступления, новогодние снег и гирлянда, пасхалка с сиреной.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eceff5;--bg2:#e2e7f0;--panel:#fff;--ink:#0b1220;--mut:#55627a;--line:rgba(11,18,32,.14);--blue:#1d4ed8;--red:#d11a2a;--amber:#b87800;--tape:#ffc21a;--ok:#0f9d6a;--hd:"Barlow Condensed",Oswald,Impact,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0e16;--bg2:#0f1520;--panel:#131b2b;--ink:#e9edf5;--mut:#8f9bb3;--line:rgba(233,237,245,.12);--blue:#3b78ff;--red:#ff3b4e;--amber:#ffc21a;--ok:#2ee59d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0e16;--bg2:#0f1520;--panel:#131b2b;--ink:#e9edf5;--mut:#8f9bb3;--line:rgba(233,237,245,.12);--blue:#3b78ff;--red:#ff3b4e;--amber:#ffc21a;--ok:#2ee59d;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tape);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--hd);text-transform:uppercase;margin:0;line-height:.95;font-weight:700;letter-spacing:.02em}
+h2{font-size:clamp(38px,6vw,64px);margin-bottom:34px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;position:relative}
+.tag{display:flex;align-items:center;gap:12px;font:500 12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.tag::before{content:"";width:30px;height:3px;background:var(--red)}
+section{padding:92px 0}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;opacity:.8}
+[hidden]{display:none!important}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.lb{display:flex;height:4px}
+.lb i{flex:1;animation:fl 1s steps(1) infinite}
+.lb i:first-child{background:var(--red)}
+.lb i:last-child{background:var(--blue);animation-delay:-.5s}
+@keyframes fl{0%{opacity:1}10%{opacity:.15}20%{opacity:1}30%{opacity:.15}40%{opacity:1}50%,100%{opacity:.15}}
+.bar{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 26px/1 var(--hd);letter-spacing:.08em;cursor:pointer;user-select:none}
+.logo svg{width:30px;height:36px;overflow:visible}
+.logo small{display:block;font:500 10px var(--mono);letter-spacing:.2em;color:var(--mut);margin-top:3px}
+nav{display:flex;gap:4px;align-items:center}
+nav a{padding:8px 13px;border-radius:4px;text-decoration:none;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
+nav a:hover{background:var(--line)}
+nav a.rep{background:var(--tape);color:#111;font-weight:600}
+nav a.rep:hover{background:var(--ink);color:var(--bg)}
+nav a.on{background:var(--ink);color:var(--bg)}
+.garland{position:absolute;left:0;right:0;top:100%;height:26px;display:flex;justify-content:space-around;pointer-events:none}
+.garland::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.garland i{width:7px;height:12px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:tw 1.8s ease-in-out infinite}
+.garland i:nth-child(4n+1){--c:#ff3b4e}.garland i:nth-child(4n+2){--c:#ffc21a}.garland i:nth-child(4n+3){--c:#3b78ff}.garland i:nth-child(4n){--c:#e9edf5}
+.garland i:nth-child(odd){animation-delay:-.9s;margin-top:5px}
+@keyframes tw{50%{opacity:.3;transform:scale(.85)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:76px 0 88px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:linear-gradient(#000,transparent 90%);mask-image:linear-gradient(#000,transparent 90%)}
+.glow{position:absolute;z-index:-1;top:-180px;width:520px;height:520px;border-radius:50%;filter:blur(90px)}
+.glow.r{left:-180px;background:var(--red);animation:ga 2s ease-in-out infinite alternate}
+.glow.b{right:-180px;background:var(--blue);animation:ga 2s ease-in-out infinite alternate-reverse}
+@keyframes ga{from{opacity:.38}to{opacity:.06}}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line);background:var(--panel);border-radius:4px}
+.live b{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.big{font:800 clamp(96px,23vw,250px)/.8 var(--hd);letter-spacing:.02em;margin:26px 0 10px;position:relative;display:inline-block;opacity:0;transform:translateY(30px);animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
+.glitch:hover::before,.glitch.go::before{opacity:.85;color:var(--red);transform:translate(-5px,2px);clip-path:inset(0 0 52% 0);animation:gl .25s steps(2) infinite}
+.glitch:hover::after,.glitch.go::after{opacity:.85;color:var(--blue);transform:translate(5px,-2px);clip-path:inset(52% 0 0 0);animation:gl .25s steps(2) infinite reverse}
+@keyframes gl{50%{transform:translate(3px,-2px)}}
+.sub{font:700 clamp(18px,3.2vw,28px) var(--hd);letter-spacing:.34em;text-transform:uppercase;color:var(--amber);margin:0 0 18px;opacity:0;animation:rise .8s .3s forwards}
+.hero p.lead{max-width:48ch;color:var(--mut);font-size:18px;margin:0;opacity:0;animation:rise .8s .45s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;opacity:0;animation:rise .8s .6s forwards}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:4px;font:600 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.btn.main{background:var(--tape);color:#111;box-shadow:0 8px 0 -2px #a87a00}
+.btn.main:hover{transform:translateY(-3px);box-shadow:0 11px 0 -2px #a87a00}
+.btn.main:active{transform:translateY(4px);box-shadow:0 2px 0 -2px #a87a00}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+
+/* terminal */
+.term{position:relative;background:#070b13;color:#cfe0ff;border:1px solid rgba(255,255,255,.14);border-radius:10px;overflow:hidden;box-shadow:0 30px 70px -30px #000;opacity:0;animation:rise .9s .4s forwards;font-family:var(--mono)}
+.term .top{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#0e1626;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;color:#8fa3c8}
+.term .top i{width:10px;height:10px;border-radius:50%;background:#ff3b4e}
+.term .top i:nth-child(2){background:#ffc21a}.term .top i:nth-child(3){background:#2ee59d}
+.term .top span{margin-left:auto;letter-spacing:.08em;white-space:nowrap}
+.term .top span+span{margin-left:12px}
+.tbody{display:grid;grid-template-columns:1fr 118px;gap:12px;padding:18px 16px;align-items:start}
+#tty{margin:0;min-height:158px;font:400 13.5px/1.75 var(--mono);color:#7dffb8;white-space:pre-wrap}
+#tty::after{content:"▌";animation:blink .9s steps(1) infinite;color:#ffc21a}
+.rd{width:118px;height:118px}
+.rd .sw{transform-origin:50% 50%;animation:spin 3.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rd .bp{fill:#ffc21a;animation:bp 3.6s infinite}
+.rd .bp:nth-of-type(2){animation-delay:1.2s}.rd .bp:nth-of-type(3){animation-delay:2.4s}
+@keyframes bp{0%{opacity:1}100%{opacity:0}}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.1)}
+.chips div{padding:12px 14px;border-right:1px solid rgba(255,255,255,.1);font-size:11px;letter-spacing:.14em;color:#8fa3c8;text-transform:uppercase}
+.chips div:last-child{border:none}
+.chips b{display:block;font:600 20px var(--mono);color:#fff;letter-spacing:0;margin-top:3px}
+
+/* tape */
+.tape{background:var(--tape);color:#111;border-block:3px solid #111;transform:rotate(-1.2deg) scale(1.03);overflow:hidden;white-space:nowrap;position:relative;z-index:2;margin:6px 0;background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(0,0,0,.07) 22px 44px)}
+.tape div{display:inline-block;padding:10px 0;font:800 22px var(--hd);letter-spacing:.24em;text-transform:uppercase;animation:run 44s linear infinite}
+.tape span{margin:0 22px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{padding:70px 0 20px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden}
+.stat{padding:26px 20px;border-right:1px solid var(--line);position:relative;transition:background .3s}
+.stat:last-child{border:none}
+.stat:hover{background:var(--bg2)}
+.stat b{display:block;font:800 clamp(46px,7vw,72px)/1 var(--hd);color:var(--ink)}
+.stat span{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.stat::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--tape);transition:width .5s}
+.stat:hover::after{width:100%}
+
+/* about */
+#about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+#about p{margin:0 0 16px;color:var(--mut);font-size:18px}
+#about p.k{color:var(--ink);font-size:22px;font-weight:500}
+.oath{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:36px 30px 30px}
+.oath::before{content:"ПРИСЯГА";position:absolute;top:-13px;left:24px;background:var(--red);color:#fff;font:600 12px var(--mono);letter-spacing:.2em;padding:5px 14px;border-radius:3px}
+.oath ol{margin:0;padding:0;list-style:none;counter-reset:o}
+.oath li{counter-increment:o;padding:12px 0 12px 54px;position:relative;border-bottom:1px dashed var(--line);font-weight:500}
+.oath li:last-child{border:none}
+.oath li::before{content:"0" counter(o);position:absolute;left:0;top:10px;font:700 24px var(--hd);color:var(--amber)}
+
+/* case files */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 22px}
+.file{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:3px 14px 14px 14px;padding:34px 22px 24px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.file::before{content:attr(data-n);position:absolute;top:-15px;left:-1px;background:var(--tape);color:#111;font:700 12px var(--mono);padding:5px 13px;border-radius:4px 10px 0 0;letter-spacing:.1em}
+.file:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--amber);box-shadow:0 24px 40px -26px #000}
+.file svg{width:40px;height:40px;fill:none;stroke:var(--amber);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.file h3{font-size:28px;margin-bottom:8px}
+.file p{margin:0;color:var(--mut);font-size:15.5px}
+.stamp{position:absolute;right:14px;top:14px;font:700 10.5px var(--mono);letter-spacing:.14em;color:var(--red);border:2px solid var(--red);padding:2px 8px;border-radius:3px;transform:rotate(9deg) scale(2);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1) .35s,opacity .2s .35s}
+.file.in .stamp{transform:rotate(9deg) scale(1);opacity:.85}
+
+/* ranks */
+.ranks{display:grid;gap:8px;max-width:820px}
+.rank{position:relative;display:flex;align-items:center;gap:18px;padding:16px 22px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--tape);border-radius:4px 10px 10px 4px;overflow:hidden;transition:transform .3s,border-color .3s}
+.rank::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p)*100%);background:linear-gradient(90deg,var(--red),var(--blue));transform:scaleX(0);transform-origin:left;transition:transform .9s .2s}
+.rank.in::after{transform:scaleX(1)}
+.rank:hover{transform:translateX(10px);border-left-color:var(--red)}
+.rank i{font:600 13px var(--mono);color:var(--amber);font-style:normal;width:28px}
+.rank b{font:700 27px var(--hd);letter-spacing:.06em;text-transform:uppercase;flex:1}
+.rank b small{font:500 12px var(--mono);color:var(--mut);text-transform:none;letter-spacing:.04em;margin-left:8px}
+.chev{display:flex;gap:3px}
+.chev s{width:14px;height:10px;background:var(--amber);clip-path:polygon(0 0,50% 55%,100% 0,100% 40%,50% 100%,0 40%);transition:transform .3s}
+.rank:hover .chev s{transform:translateY(2px)}
+
+/* codes */
+.codes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.code{font:inherit;color:inherit;text-align:left;cursor:pointer;display:block;padding:0;background:none;border:none;perspective:900px}
+.cf{position:relative;display:flex;gap:10px;flex-wrap:wrap;min-height:96px;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.fr,.bk{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.fr b{font:800 40px/1 var(--hd);color:var(--amber);min-width:84px}
+.fr em{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-style:normal;margin-left:auto}
+.bk{background:var(--ink);color:var(--bg);font:600 14px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.js .cf{display:block;height:96px}
+.js .fr,.js .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.js .bk{transform:rotateY(180deg)}
+.js .code.flip .cf{transform:rotateY(180deg)}
+.code:hover .fr{border-color:var(--amber)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
+.step{position:relative;padding:48px 22px 6px 0}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:var(--tape);color:#111;display:grid;place-items:center;font:700 14px var(--mono);z-index:1}
+.step::after{content:"";position:absolute;top:18px;left:38px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--mut) 0 6px,transparent 6px 12px);opacity:.5}
+.step:last-child::after{display:none}
+.step h3{font-size:26px;margin-bottom:6px}
+.step p{margin:0;color:var(--mut);font-size:15.5px}
+
+/* new year */
+.ny{padding:0 0 70px}
+.ny .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:26px 30px}
+.ny h3{font-size:34px}
+.ny small{display:block;font:500 12px var(--mono);letter-spacing:.18em;color:var(--mut);text-transform:uppercase;margin-top:6px}
+.cd{display:flex;gap:10px}
+.cd div{min-width:76px;text-align:center;background:#070b13;color:#fff;border-radius:6px;padding:10px 6px;border:1px solid rgba(255,255,255,.14)}
+.cd b{display:block;font:600 30px/1 var(--mono);color:var(--tape)}
+.cd small{font-size:10px;margin-top:4px;color:#8fa3c8}
+
+/* contacts */
+#contacts{background:#070b13;color:#e9edf5;position:relative;overflow:hidden}
+#contacts::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(135deg,#ffc21a 0 18px,#111 18px 36px)}
+#contacts h2{color:#fff}
+.contact{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.contact big{display:block;font:800 clamp(52px,11vw,120px)/.85 var(--hd);color:var(--tape);letter-spacing:.03em}
+.contact small{display:block;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8fa3c8;margin-bottom:10px}
+#contacts .btn.ghost{border-color:#fff;color:#fff}
+#contacts .btn.ghost:hover{background:#fff;color:#070b13}
+footer{padding:26px 0 34px;text-align:center;color:var(--mut);font:400 12px var(--mono);letter-spacing:.08em;border-top:1px solid var(--line)}
+
+/* reports */
+.rep{padding:60px 0 100px}
+.lead2{color:var(--mut);max-width:62ch;margin:-14px 0 26px;font-size:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs button{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:11px 16px;border-radius:4px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:all .2s}
+.tabs button:hover{border-color:var(--amber)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rg{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+form#f{display:grid;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px;animation:rise .4s both}
+.fld label{display:block;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.fld label em{color:var(--mut);font-style:normal;text-transform:none}
+.fld input,.fld textarea{width:100%;font:400 16px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
+.fld.bad input,.fld.bad textarea{border-color:var(--red);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.out{position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px);background:#070b13;color:#cfe0ff;border-radius:10px;padding:24px;border:1px solid rgba(255,255,255,.16);overflow:hidden}
+.out h3{font-size:26px;color:var(--tape);margin-bottom:12px}
+.out pre{white-space:pre-wrap;word-break:break-word;margin:0 0 18px;font:400 13.5px/1.6 var(--mono);color:#7dffb8;max-height:340px;overflow:auto}
+.out .cta2{display:flex;flex-wrap:wrap;gap:10px}
+.out .ghost{border-color:#fff;color:#fff}.out .ghost:hover{background:#fff;color:#070b13}
+.out .hint{margin:16px 0 0;font:400 12px/1.5 var(--mono);color:#8fa3c8}
+.out .stampbig{position:absolute;right:18px;top:62px;font:800 26px var(--hd);letter-spacing:.14em;color:var(--red);border:4px solid var(--red);padding:2px 12px;border-radius:5px;transform:rotate(-12deg) scale(2.4);opacity:0;pointer-events:none}
+.out .stampbig.go{animation:st 2.6s forwards}
+@keyframes st{0%{opacity:0;transform:rotate(-12deg) scale(2.4)}12%{opacity:.95;transform:rotate(-12deg) scale(1)}80%{opacity:.95}100%{opacity:0;transform:rotate(-12deg) scale(1)}}
+
+/* v3 additions */
+.skip{position:absolute;left:8px;top:-80px;background:var(--tape);color:#111;padding:10px 14px;z-index:100;font:600 13px var(--mono);border-radius:4px;text-decoration:none}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
+html.lock{overflow:hidden}
+.bar{gap:8px}.bar nav{margin-left:auto}
+html:not(.js) .bar{height:auto;flex-wrap:wrap;padding-block:8px}
+html:not(.js) nav{flex-wrap:wrap}
+html:not(.js) .quiz,html:not(.js) .theme{display:none}
+.theme,.burger{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer;display:grid;place-items:center;padding:0;transition:border-color .2s}
+.theme:hover,.burger:hover{border-color:var(--amber)}
+.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.burger{display:none;align-content:center;row-gap:4px}
+.burger span{display:block;width:18px;height:2px;background:currentColor;transition:transform .3s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:900px){
+  .js .burger{display:grid}
+  .js .theme{margin-left:auto}
+  .js nav{position:absolute;left:0;right:0;top:100%;z-index:5;flex-direction:column;align-items:stretch;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);margin:0;padding:0 24px;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .35s ease,opacity .25s ease,padding .35s ease,visibility 0s .35s}
+  .js nav.open{max-height:440px;opacity:1;visibility:visible;padding:8px 24px 16px;transition:max-height .35s ease,opacity .25s ease,padding .35s ease,visibility 0s}
+  .js nav a{padding:14px 12px;border-bottom:1px solid var(--line);border-radius:0}
+  .js nav a.rep{margin-top:10px;text-align:center;border:none;border-radius:4px}
+}
+.term::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);z-index:2}
+.term::before{content:'';position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none;background:linear-gradient(transparent,rgba(125,255,184,.07),transparent);animation:scan 6s linear infinite;z-index:2}
+@keyframes scan{from{transform:translateY(-70px)}to{transform:translateY(420px)}}
+.noise{min-height:26px;padding:0 16px 8px;font:400 12px var(--mono);color:#ffc21a;opacity:0;transition:opacity .15s;letter-spacing:.04em}
+.noise.on{opacity:.9}
+.file{cursor:pointer}
+.more{display:block;margin-top:14px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(4,7,13,.72);opacity:0;transition:opacity .25s}
+.modal.open{opacity:1}
+.mbox{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--tape);border-radius:4px 14px 14px 14px;padding:30px 26px 26px;transform:translateY(14px);transition:transform .3s}
+.modal.open .mbox{transform:none}
+.mx{position:absolute;right:10px;top:10px;width:40px;height:40px;border:1px solid var(--line);background:transparent;color:var(--ink);font:400 26px/1 var(--mono);border-radius:4px;cursor:pointer}
+.mx:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.mtg{font:700 12px var(--mono);letter-spacing:.14em;color:var(--amber);margin-bottom:6px}
+.mbox h3{font-size:clamp(30px,8vw,42px);margin-bottom:10px;padding-right:44px}
+.mbox>p{color:var(--mut);margin:0 0 6px}
+.mbox dl{margin:0}
+.mbox dt{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-top:14px}
+.mbox dd{margin:3px 0 0;font-size:16px}
+.rank{flex-wrap:wrap;cursor:pointer}
+.rank .chev{margin-left:auto}
+.rk-i{flex-basis:100%;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease,margin .3s;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:14.5px}
+.rank.open .rk-i{max-height:300px;opacity:1;margin-top:14px}
+.rk-i .k{display:block;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:3px}
+.rk-i .rn{grid-column:1/-1;font:700 20px var(--hd);letter-spacing:.06em;text-transform:uppercase}
+.rk-i .w{grid-column:1/-1}
+.quiz{grid-column:1/-1;margin-top:10px}
+.qbox{background:#070b13;color:#cfe0ff;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:22px}
+.qh{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8fa3c8;margin-bottom:8px}
+.qq{font:700 clamp(24px,5vw,34px) var(--hd);letter-spacing:.04em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qo button{font:500 14px var(--mono);text-align:left;padding:14px;border-radius:4px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#e9edf5;cursor:pointer;min-height:48px;transition:background .2s,border-color .2s}
+.qo button:hover:not(:disabled){border-color:var(--tape)}
+.qo button.ok{background:#0f9d6a;border-color:#2ee59d;color:#fff}
+.qo button.no{background:#b4232f;border-color:#ff3b4e;color:#fff}
+.step{display:block;cursor:pointer}
+.step input{position:absolute;top:0;left:0;width:38px;height:38px;opacity:0;margin:0;cursor:pointer;z-index:2}
+.step:focus-within::before{outline:3px solid var(--tape);outline-offset:3px}
+.step.done::before{content:'✓';background:var(--ok);color:#06140d}
+.step.done h3{text-decoration:line-through;opacity:.55}
+.steps .jp{grid-column:1/-1;margin:22px 0 0;font:500 13px var(--mono);letter-spacing:.1em;color:var(--mut)}
+.contact big{cursor:default}
+.contact big:hover,.contact big.pls{animation:pls 1.8s ease-in-out infinite}
+@keyframes pls{0%,100%{color:#ff3b4e;text-shadow:0 0 34px rgba(255,59,78,.55)}50%{color:#3b78ff;text-shadow:0 0 34px rgba(59,120,255,.55)}}
+.cc{font:400 11px var(--mono);color:var(--mut);text-align:right;margin-top:4px}
+.cc.over{color:var(--red)}
+.err{margin:6px 0 0;font:500 12px var(--mono);color:var(--red)}
+.err:empty{display:none}
+.ds{margin:10px 2px 0;font:400 12px var(--mono);color:var(--mut);opacity:0;transition:opacity .4s}
+.ds.on{opacity:1}
+.pg{margin:0 0 16px;font:500 12px var(--mono);letter-spacing:.08em;color:#8fa3c8}
+.pb{height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin-top:6px;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--tape),var(--ok));transition:width .4s}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translate(-50%,20px);z-index:80;max-width:min(92vw,460px);background:#070b13;color:#e9edf5;border:1px solid var(--tape);border-left:5px solid var(--tape);padding:12px 18px;border-radius:4px;font:500 13px/1.45 var(--mono);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* siren egg */
+#sir{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s;display:grid;place-items:center;background:linear-gradient(90deg,rgba(255,59,78,.6),transparent 38%,transparent 62%,rgba(59,120,255,.6));animation:sw .5s steps(1) infinite}
+#sir.on{opacity:1}
+#sir span{font:800 clamp(48px,12vw,140px) var(--hd);letter-spacing:.1em;color:#fff;text-shadow:0 0 30px #000;text-transform:uppercase}
+@keyframes sw{50%{transform:scaleX(-1)}}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .6s cubic-bezier(.22,.7,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+.file.rv.in:hover{transform:translateY(-6px) rotate(-.4deg)}
+.rank.rv.in:hover{transform:translateX(10px)}
+
+@media (max-width:900px){
+  .hero{padding:50px 0 64px}
+  .hero .wrap,#about .wrap,.rg{grid-template-columns:1fr}
+  .grid,.codes{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:26px 0}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:none}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  section{padding:66px 0}
+  .out{position:static}
+}
+@media (max-width:640px){
+  .grid,.codes,.steps{grid-template-columns:1fr}
+  .rk-i{grid-template-columns:1fr}
+  .qo{grid-template-columns:1fr}
+  .step::after{display:none}
+  .bar{height:58px}
+  .tbody{grid-template-columns:1fr}.rd{display:none}
+  .chev{display:none}
+  .cd div{min-width:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .big,.sub,.hero p.lead,.cta,.term{opacity:1!important;transform:none!important}
+  .rank::after{transform:scaleX(1)}
+  .glow{opacity:.18}
+  .tape div{transform:none}
+}
+</style>
+</head>
+<body>
+<a class='skip' href='#content'>Перейти к содержимому</a>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="sir" aria-hidden="true"><span>Code 3</span></div>
+
+<header>
+  <div class="lb" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap bar">
+    <a class="logo" href="#top" id="logo" aria-label="CPD, на главную">
+      <svg viewBox="0 0 30 36" aria-hidden="true"><path d="M15 1l13 4.5v11c0 9-5.500 15-13 18.500C7.500 31.500 2 25.500 2 16.500v-11z" fill="var(--blue)" stroke="var(--tape)" stroke-width="2"/><path d="M15 9l2.200 4.600 5 .7-3.600 3.500.9 5L15 20.400 10.500 22.800l.9-5-3.600-3.500 5-.7z" fill="var(--tape)"/><path d="M3 7C8 -4 17 -3 21 4L19 8C14 3 9 5 3 7z" fill="#ff3b4e"/><circle cx="21.500" cy="5" r="2.800" fill="#fff"/></svg>
+      <span>CPD<small>RPM SOUTH</small></span>
+    </a>
+    <nav id='nav' aria-label="Разделы">
+      <a class="hm" href="#about">О нас</a><a class="hm" href="#units">Отделы</a><a class="hm" href="#ranks">Звания</a><a class="hm" href="#codes">Коды</a><a href="#join">Набор</a><a class="rep" href="#reports">Заявления</a>
+    </nav>
+    <button class='theme' id='th' type='button' aria-label='Сменить тему'></button>
+    <button class='burger' id='bg' type='button' aria-expanded='false' aria-controls='nav' aria-label='Меню'><span></span><span></span><span></span></button>
+  </div>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+<div id="view-home">
+
+<div class="hero">
+  <div class="glow r"></div><div class="glow b"></div>
+  <div class="wrap">
+    <div>
+      <span class="live"><b></b>На связи · 24/7 · набор открыт</span>
+      <div class="big glitch" data-t="CPD">CPD</div>
+      <p class="sub">RPM South · Police</p>
+      <p class="lead">Полицейский департамент штата RPM South. Служим, защищаем, поддерживаем порядок на улицах. Дисциплина, честь и работа в команде.</p>
+      <div class="cta"><a class="btn main" href="#join">Вступить в ряды</a><a class="btn ghost" href="#reports">Подать заявление</a></div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="top"><i></i><i></i><i></i><span id='sh'>На смене 00:00:00</span><span id="clk">00:00:00</span></div>
+      <div class="tbody">
+        <pre id='tty'>> CPD.DISPATCH v2.7 // RPM SOUTH
+> связь с патрулём ........ OK
+> юниты на смене .......... 12
+> обстановка: КОД 4, спокойно
+> приём обращений: /заявления
+> ожидаю вызов_</pre>
+        <svg class="rd" viewBox="0 0 120 120"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2ee59d" stop-opacity="0"/><stop offset="1" stop-color="#2ee59d" stop-opacity=".6"/></linearGradient></defs><g fill="none" stroke="#2ee59d" stroke-opacity=".35"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><circle cx="60" cy="60" r="16"/><path d="M60 4V116M4 60H116"/></g><g class="sw"><path d="M60 60V4A56 56 0 0 1 108 32Z" fill="url(#sg)"/></g><circle class="bp" cx="82" cy="36" r="3"/><circle class="bp" cx="40" cy="78" r="3"/><circle class="bp" cx="88" cy="82" r="3"/></svg>
+      </div>
+      <div class='noise' id='noise'></div><div class="chips"><div>Юнитов<b>12</b></div><div>Вызовов<b>03</b></div><div>Статус<b>КОД 4</b></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="tape" aria-hidden="true"><div>
+  <span>Полицейская линия</span><span>Не переходить</span><span>CPD · RPM South</span><span>Полицейская линия</span><span>Не переходить</span><span>CPD · RPM South</span>
+  <span>Полицейская линия</span><span>Не переходить</span><span>CPD · RPM South</span><span>Полицейская линия</span><span>Не переходить</span><span>CPD · RPM South</span>
+</div></div>
+
+<section class="stats" aria-label="Цифры"><div class="wrap">
+  <div class="stat rv"><b data-n="24">24</b><span>часа на посту</span></div>
+  <div class="stat rv"><b data-n="60">60</b><span>офицеров</span></div>
+  <div class="stat rv"><b data-n="6">6</b><span>отделов</span></div>
+  <div class="stat rv"><b data-n="7">7</b><span>званий</span></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="rv"><span class="tag">О департаменте</span><h2>Закон.<br>Порядок.<br>Команда.</h2>
+    <p class="k">CPD — полицейский департамент штата RPM South. Мы отвечаем за безопасность жителей и расследуем преступления.</p>
+    <p>У нас понятная система званий, обучение новичков и живая работа отделов. Здесь ценят дисциплину, чистую рацию и умение работать в связке.</p>
+  </div>
+  <div class="oath rv"><ol><li>Защищать жизнь и права каждого жителя штата.</li><li>Соблюдать закон и правила сервера без исключений.</li><li>Уважать коллег, гражданских и руководство.</li><li>Служить честно, в любое время суток.</li></ol></div>
+</div></section>
+
+<section id="units" style="padding-top:20px"><div class="wrap">
+  <span class="tag rv">Структура</span><h2 class="rv">Отделы CPD</h2>
+  <div class="grid">
+    <article class="file rv" data-n="ДЕЛО №01"><span class="stamp">ДОПУСК ОТКРЫТ</span><svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg><h3>Патрульная служба</h3><p>Основа департамента: дежурство на улицах, реагирование на вызовы и первичная работа на месте.</p></article>
+    <article class="file rv" data-n="ДЕЛО №02"><span class="stamp">СЕКРЕТНО</span><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l12 12"/></svg><h3>Детективы</h3><p>Расследование сложных дел: улики, допросы, ордера и работа с прокуратурой.</p></article>
+    <article class="file rv" data-n="ДЕЛО №03"><span class="stamp">ДОПУСК ОТКРЫТ</span><svg viewBox="0 0 48 48"><path d="M8 30h32l-3-10H11zM12 30v6M36 30v6"/><circle cx="14" cy="26" r="1.500"/><circle cx="34" cy="26" r="1.500"/></svg><h3>Дорожный патруль</h3><p>Контроль движения, остановки, погони и безопасность на трассах штата.</p></article>
+    <article class="file rv" data-n="ДЕЛО №04"><span class="stamp">ТОЛЬКО ПО ОТБОРУ</span><svg viewBox="0 0 48 48"><path d="M24 4v10M24 34v10M4 24h10M34 24h10"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="3"/></svg><h3>Спецназ</h3><p>Особо опасные задержания и операции. Отбор жёсткий, подготовка серьёзная.</p></article>
+    <article class="file rv" data-n="ДЕЛО №05"><span class="stamp">ДОПУСК ОТКРЫТ</span><svg viewBox="0 0 48 48"><path d="M6 36c6-14 10-20 18-20s12 6 18 20z"/><path d="M24 16V8M18 8h12"/></svg><h3>Воздушная поддержка</h3><p>Вертолёты и обзор с высоты: поиск, преследование и координация наземных групп.</p></article>
+    <article class="file rv" data-n="ДЕЛО №06"><span class="stamp">НАБОР ОТКРЫТ</span><svg viewBox="0 0 48 48"><path d="M10 38V16l14-8 14 8v22z"/><path d="M18 38V26h12v12M24 14v6"/></svg><h3>Академия</h3><p>Обучение новичков: правила, радиообмен, тактика и стажировка с наставником.</p></article>
+  </div>
+</div></section>
+
+<section id="ranks" style="padding-top:20px"><div class="wrap">
+  <span class="tag rv">Карьера</span><h2 class="rv">Система званий</h2>
+  <p class='lead2'>Нажмите на звание, чтобы увидеть условия перехода на следующее.</p>
+  <div class="ranks">
+    <div class="rank rv" style="--p:.14"><i>01</i><b>Рядовой</b><span class="chev"><s></s></span></div>
+    <div class="rank rv" style="--p:.28"><i>02</i><b>Сержант</b><span class="chev"><s></s><s></s></span></div>
+    <div class="rank rv" style="--p:.42"><i>03</i><b>Лейтенант</b><span class="chev"><s></s><s></s><s></s></span></div>
+    <div class="rank rv" style="--p:.57"><i>04</i><b>Старший лейтенант</b><span class="chev"><s></s><s></s><s></s><s></s></span></div>
+    <div class="rank rv" style="--p:.71"><i>05</i><b>Спецназ</b><span class="chev"><s></s><s></s><s></s><s></s><s></s></span></div>
+    <div class="rank rv" style="--p:.86"><i>06</i><b>Полковник<small>зам. шерифа</small></b><span class="chev"><s></s><s></s><s></s><s></s><s></s><s></s></span></div>
+    <div class="rank rv" style="--p:1"><i>07</i><b>Шериф</b><span class="chev"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></span></div>
+  </div>
+</div></section>
+
+<section id="codes" style="padding-top:20px"><div class="wrap">
+  <span class="tag rv">Радиообмен</span><h2 class="rv">Коды рации</h2>
+  <div class="codes">
+    <button type='button' class='code rv' aria-pressed='false'><span class='cf'><span class='fr'><b>10-4</b><em>нажми</em></span><span class='bk'>Принято</span></span></button>
+    <button type='button' class='code rv' aria-pressed='false'><span class='cf'><span class='fr'><b>10-8</b><em>нажми</em></span><span class='bk'>На службе</span></span></button>
+    <button type='button' class='code rv' aria-pressed='false'><span class='cf'><span class='fr'><b>10-7</b><em>нажми</em></span><span class='bk'>Вне связи</span></span></button>
+    <button type='button' class='code rv' aria-pressed='false'><span class='cf'><span class='fr'><b>10-20</b><em>нажми</em></span><span class='bk'>Ваше местоположение</span></span></button>
+    <button type='button' class='code rv' aria-pressed='false'><span class='cf'><span class='fr'><b>10-33</b><em>нажми</em></span><span class='bk'>Срочно нужна помощь</span></span></button>
+    <button type='button' class='code rv' aria-pressed='false'><span class='cf'><span class='fr'><b>Код 3</b><em>нажми</em></span><span class='bk'>С сиреной и маячками</span></span></button>
+    <div class='quiz rv' id='qz' aria-live='polite'><button class='btn main' id='qb' type='button'>Проверить себя</button></div>
+  </div>
+</div></section>
+
+<section id="join" style="padding-top:20px"><div class="wrap">
+  <span class="tag rv">Набор</span><h2 class="rv">Как вступить</h2>
+  <div class="steps">
+    <label class='step rv'><input type='checkbox'><h3>Заявка</h3><p>Заполните анкету во вкладке «Заявления» и расскажите о своём опыте.</p></label>
+    <label class='step rv'><input type='checkbox'><h3>Собеседование</h3><p>Короткий разговор с офицером: правила, мотивация, адекватность.</p></label>
+    <label class='step rv'><input type='checkbox'><h3>Академия</h3><p>Пройдите обучение и сдайте экзамен по радиообмену и тактике.</p></label>
+    <label class='step rv'><input type='checkbox'><h3>Присяга</h3><p>Получите жетон и наставника, выходите на первое дежурство.</p></label>
+    <p class='jp' id='jp'>Отмечайте пройденные этапы — прогресс сохранится на этом устройстве.</p>
+  </div>
+</div></section>
+
+<section class="ny" aria-label="Новый год"><div class="wrap rv">
+  <div><h3>До смены года</h3><small>🎄 Новогоднее дежурство · <span id='nyy'>2027</span></small></div>
+  <div class="cd"><div><b id="cd-d">0</b><small>дней</small></div><div><b id="cd-h">0</b><small>часов</small></div><div><b id="cd-m">0</b><small>минут</small></div><div><b id="cd-s">0</b><small>секунд</small></div></div>
+</div></section>
+
+<section id="contacts"><div class="wrap">
+  <span class="tag rv">Контакты</span><h2 class="rv">Дежурная часть</h2>
+  <div class="contact rv"><div><small>Круглосуточно</small><big>911</big></div><a class='btn ghost' href='#' data-dc>Наш Discord</a></div>
+</div></section>
+</div>
+
+<div id="view-reports" hidden>
+<section class="rep"><div class="wrap">
+  <span class="tag">Приёмная</span>
+  <h2>Заявления и жалобы</h2>
+  <p class="lead2">Выберите тип обращения и заполните форму. Справа появится готовый текст с номером дела — скопируйте его и отправьте руководству в Discord.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Тип обращения"></div>
+  <div class="rg">
+    <div><form id='f' novalidate><noscript>Для формирования обращения нужен включённый JavaScript.</noscript></form><p class='ds' id='ds' aria-live='polite'></p></div>
+    <aside class="out" aria-live="polite">
+      <h3>Готовое обращение</h3>
+      <div class="stampbig" id="stb">Скопировано</div>
+      <pre id="pre"></pre>
+      <div class='pg'><span id='pgt'>Заполнено 0 из 0</span><div class='pb'><i id='pgb'></i></div></div>
+      <div class="cta2"><button type="button" class="btn main" id="copy">Скопировать</button><button type='button' class='btn ghost' id='clr'>Очистить</button><a class='btn ghost' href='#' id='dsb' data-dc>Открыть Discord</a></div>
+      <p class="hint">Сайт сам ничего не отправляет: после копирования вставьте текст в канал заявок вашего Discord-сервера.</p>
+    </aside>
+  </div>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap">© <span id='yr'>2026</span> CPD · RPM South · игровой проект · подсказка: нажми на герб 5 раз</div></footer>
+
+<div class='modal' id='md' hidden role='dialog' aria-modal='true' aria-labelledby='mdt'><div class='mbox'><button class='mx' id='mx' type='button' aria-label='Закрыть'>×</button><div class='mtg' id='mtg'></div><h3 id='mdt'></h3><p id='mdd'></p><dl><dt>Требования</dt><dd id='mr'></dd><dt>Куратор</dt><dd id='mc'></dd><dt>Часы работы</dt><dd id='mh'></dd><dt>Типичные вызовы</dt><dd id='mz'></dd></dl></div></div>
+<div id='toast' role='status' aria-live='polite'></div>
+
+<script>
+(function(){
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var $=function(i){return document.getElementById(i)};
+
+  /* reveal + counters */
+  var els=document.querySelectorAll('.rv');
+  function count(el){var n=+el.dataset.n,t=0,s=Math.max(1,Math.ceil(n/40)),i=setInterval(function(){t+=s;if(t>=n){t=n;clearInterval(i)}el.textContent=t},30)}
+  if(!('IntersectionObserver' in window)||calm){els.forEach(function(e){e.classList.add('in')})}
+  else{document.querySelectorAll('b[data-n]').forEach(function(b){b.textContent='0'});var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');var c=x.target.querySelector('b[data-n]');if(c)count(c);io.unobserve(x.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
+
+  /* router */
+  var home=$('view-home'),rep=$('view-reports');
+  function route(first){
+    var h=location.hash.slice(1),r=h==='reports'||(h==='content'&&!rep.hidden);
+    home.hidden=r;rep.hidden=!r;
+    document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',r&&a.getAttribute('href')==='#reports')});
+    if(r){if(h==='reports')window.scrollTo(0,0)}
+    else if(h&&h!=='top'){var t=$(h);if(t)setTimeout(function(){t.scrollIntoView()},30)}
+    else if(!first)window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',function(){route(false)});route(true);
+
+  /* garland */
+  var g=$('garland');for(var i=0,n=Math.max(8,Math.round(innerWidth/46));i<n;i++)g.appendChild(document.createElement('i'));
+
+  /* snow */
+  var c=$('snow');
+  if(calm){c.remove()}else{
+    var x=c.getContext('2d'),W,H,P=[];
+    var mk=function(r){return{x:Math.random()*W,y:r?Math.random()*H:-10,r:Math.random()*2.2+.7,s:Math.random()*.8+.3,d:Math.random()*6.28,w:Math.random()*.02+.005}};
+    var rs=function(){W=c.width=innerWidth;H=c.height=innerHeight;P=[];for(var i=0;i<Math.min(90,Math.round(W/14));i++)P.push(mk(true))};
+    var f=function(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';x.shadowColor='rgba(60,100,200,.7)';x.shadowBlur=4;
+      for(var i=0;i<P.length;i++){var p=P[i];p.d+=p.w;p.y+=p.s;p.x+=Math.sin(p.d)*.45;if(p.y>H+8){P[i]=mk(false);p=P[i]}x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}
+      raf=requestAnimationFrame(f)};
+    var raf;rs();addEventListener('resize',rs);f();
+    document.addEventListener('visibilitychange',function(){cancelAnimationFrame(raf);if(!document.hidden)f()});
+  }
+
+  /* countdown */
+  $('yr').textContent=new Date().getFullYear();
+  function cd(){var n=new Date(),T=new Date(n.getFullYear()+1,0,1,0,0,0),s=Math.max(0,Math.floor((T-n)/1000));$('nyy').textContent=T.getFullYear();
+    $('cd-d').textContent=Math.floor(s/86400);$('cd-h').textContent=Math.floor(s%86400/3600);$('cd-m').textContent=Math.floor(s%3600/60);$('cd-s').textContent=s%60}
+  cd();setInterval(cd,1000);
+
+  /* clock + typewriter */
+  function clk(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};$('clk').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+  clk();setInterval(clk,1000);
+  var t0=Date.now();
+  function shf(){var s=Math.floor((Date.now()-t0)/1000),p=function(n){return(n<10?'0':'')+n};$('sh').textContent='На смене '+p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60)}
+  shf();setInterval(shf,1000);
+  var tty=$('tty'),L=tty.textContent.replace(/\s+$/,'').split('\n'),li=0,ci=0,done='';
+  if(calm){tty.textContent=L.join('\n')}else{(function t(){if(li>=L.length)return;var s=L[li];if(ci<s.length){ci++;tty.textContent=done+s.slice(0,ci);setTimeout(t,24)}else{done+=s+'\n';li++;ci=0;tty.textContent=done;setTimeout(t,280)}})()}
+
+  /* siren easter egg */
+  var k=0,kt;$('logo').addEventListener('click',function(){
+    k++;clearTimeout(kt);kt=setTimeout(function(){k=0},1500);
+    if(k>=5){k=0;var s=$('sir');s.classList.add('on');setTimeout(function(){s.classList.remove('on')},4500)}
+  });
+
+  /* reports */
+  var TY={
+    join:{l:'Вступление в CPD',f:[['Имя и фамилия персонажа','t'],['Ваш Discord','t'],['Возраст','n'],['Часов на сервере','n'],['Опыт в похожих ролях','a',1],['Почему хотите в CPD','a']]},
+    complaint:{l:'Жалоба на сотрудника',f:[['Ваше имя и фамилия','t'],['Ваш Discord','t'],['Сотрудник (имя, звание, жетон)','t'],['Дата и время','t'],['Что произошло','a'],['Доказательства (ссылки)','t',1]]},
+    incident:{l:'Заявление о происшествии',f:[['Ваше имя и фамилия','t'],['Ваш Discord','t'],['Дата и время','t'],['Место','t'],['Описание случившегося','a'],['Свидетели и доказательства','a',1]]},
+    osb:{l:'Покупка ОСБ — 20 000 $',f:[['Имя и фамилия персонажа','t'],['Ваш Discord','t'],['Номер паспорта (ID)','t'],['Есть ли 20 000 $ для оплаты (наличные или счёт)','t'],['Для чего вам нужна ОСБ','a']]},
+    pdd:{l:'Тест на ПДД',f:[['Имя и фамилия персонажа','t'],['Ваш Discord','t'],['Номер паспорта (ID)','t'],['Удобные дата и время теста','t'],['Сдавали ли тест ранее, есть ли опыт вождения','a',1]]},
+    idea:{l:'Предложение',f:[['Ваше имя','t'],['Ваш Discord','t'],['Ваше предложение','a']]}
+  };
+  var cur='join',tabs=$('tabs'),form=$('f'),pre=$('pre'),no='';
+  function newNo(){no='CPD-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*9000)+1000)}
+  newNo();
+  var ph='Заполните форму — здесь появится текст обращения.';
+  function upd(){
+    var d=TY[cur],out=['**№ '+no+' · '+d.l+'**'],any=false;
+    form.querySelectorAll('.fld').forEach(function(w,i){var v=w.querySelector('input,textarea').value.trim();if(v){any=true;out.push('**'+d.f[i][0]+':** '+v)}});
+    pre.textContent=any?out.join('\n'):ph;
+    prog();
+  }
+  function build(){
+    form.innerHTML='';
+    TY[cur].f.forEach(function(q,i){
+      var w=document.createElement('div');w.className='fld';
+      var id='fld'+i,lb=document.createElement('label');lb.htmlFor=id;lb.textContent=q[0];
+      if(q[2]){var em=document.createElement('em');em.textContent=' (необязательно)';lb.appendChild(em)}
+      var el=document.createElement(q[1]==='a'?'textarea':'input');el.id=id;
+      if(q[1]==='n'){el.type='number';el.min=0;el.inputMode='numeric'}else if(q[1]==='t'){el.type='text'}
+      if(!q[2])el.setAttribute('aria-required','true');
+      var er=document.createElement('p');er.className='err';er.id='er'+i;er.setAttribute('role','alert');
+      el.setAttribute('aria-describedby',er.id);
+      w.appendChild(lb);w.appendChild(el);
+      if(q[1]==='a'){var cc=document.createElement('div');cc.className='cc';cc.id='cc'+i;el.setAttribute('aria-describedby',er.id+' '+cc.id);el._u=function(){var n=el.value.length;cc.textContent=n+' / 1000';cc.classList.toggle('over',n>1000)};w.appendChild(cc)}
+      w.appendChild(er);
+      el.addEventListener('input',function(){w.classList.remove('bad');el.removeAttribute('aria-invalid');er.textContent='';if(el._u)el._u();upd();save()});
+      form.appendChild(w);
+    });
+    try{var sv=JSON.parse(localStorage.getItem(dkey())||'null');if(sv)form.querySelectorAll('input,textarea').forEach(function(e,i){if(sv[i]!=null)e.value=sv[i]})}catch(e){}
+    form.querySelectorAll('textarea').forEach(function(t){t._u()});
+    upd();
+  }
+  Object.keys(TY).forEach(function(key){
+    var b=document.createElement('button');b.type='button';b.textContent=TY[key].l;b.setAttribute('aria-pressed',key===cur);
+    b.onclick=function(){cur=key;newNo();tabs.querySelectorAll('button').forEach(function(z){z.setAttribute('aria-pressed',z===b)});build()};
+    tabs.appendChild(b);
+  });
+  build();
+  var cb=$('copy');
+  function dkey(){return 'cpd-draft-'+cur}
+  var svT;
+  function save(){clearTimeout(svT);svT=setTimeout(function(){try{var v=[].map.call(form.querySelectorAll('input,textarea'),function(e){return e.value});if(v.some(function(x){return x.trim()}))localStorage.setItem(dkey(),JSON.stringify(v));else localStorage.removeItem(dkey());var d=$('ds');d.textContent='черновик сохранён';d.classList.add('on');setTimeout(function(){d.classList.remove('on')},1800)}catch(e){}},500)}
+  function prog(){var f2=TY[cur].f,n=0,t=0;form.querySelectorAll('.fld').forEach(function(w,i){if(f2[i][2])return;t++;if(w.querySelector('input,textarea').value.trim())n++});$('pgt').textContent='Заполнено '+n+' из '+t;$('pgb').style.width=(t?n/t*100:0)+'%'}
+  function showErr(w){var e=w.querySelector('input,textarea'),l=w.querySelector('label').firstChild.textContent;w.querySelector('.err').textContent=/Discord/.test(l)?'Укажите ваш Discord':/имя/i.test(l)?'Укажите ваше имя':'Это поле обязательно';w.classList.remove('bad');void w.offsetWidth;w.classList.add('bad');e.setAttribute('aria-invalid','true')}
+  function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},3600)}
+  var clrT;$('clr').onclick=function(){var b=this;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Точно очистить?';clrT=setTimeout(function(){delete b.dataset.arm;b.textContent='Очистить'},3500);return}clearTimeout(clrT);delete b.dataset.arm;b.textContent='Очистить';try{localStorage.removeItem(dkey())}catch(e){}build();toast('Форма очищена')};
+  cb.onclick=function(){
+    var bad=null;
+    form.querySelectorAll('.fld').forEach(function(w,i){var v=w.querySelector('input,textarea').value.trim();if(!v&&!TY[cur].f[i][2]){showErr(w);if(!bad)bad=w}});
+    if(bad){bad.querySelector('input,textarea').focus();return}
+    var txt=pre.textContent;
+    function ok(){cb.textContent='Скопировано ✓';var s=$('stb');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');setTimeout(function(){s.classList.remove('go');cb.textContent='Скопировать'},2600);toast('Текст скопирован. Вставьте его в канал #заявки в Discord')}
+    function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}
+    try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+  };
+
+  /* ===== v3 ===== */
+  var DISCORD='';
+  document.querySelectorAll('[data-dc]').forEach(function(a){
+    if(DISCORD){a.href=DISCORD;a.target='_blank';a.rel='noopener'}
+    else a.addEventListener('click',function(e){e.preventDefault();toast('Ссылка на Discord пока не добавлена')})});
+  function mkEl(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+  var th=$('th'),root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+  function isDark(){var a=root.getAttribute('data-theme');return a?a==='dark':mq.matches}
+  function ico(){var d=isDark();th.innerHTML=d?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';th.setAttribute('aria-label',d?'Включить светлую тему':'Включить тёмную тему')}
+  th.onclick=function(){var v=isDark()?'light':'dark';root.setAttribute('data-theme',v);try{localStorage.setItem('cpd-theme',v)}catch(e){}ico()};
+  ico();
+
+  var bg=$('bg'),nv=$('nav');
+  function closeNav(){nv.classList.remove('open');bg.setAttribute('aria-expanded','false')}
+  bg.onclick=function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o?'true':'false')};
+  nv.addEventListener('click',function(e){if(e.target.closest('a'))closeNav()});
+  document.addEventListener('click',function(e){if(!nv.contains(e.target)&&!bg.contains(e.target))closeNav()});
+  addEventListener('hashchange',closeNav);
+
+  var bigEl=document.querySelector('.big');
+  function doGlitch(){bigEl.classList.add('go');setTimeout(function(){bigEl.classList.remove('go')},700)}
+  if(!calm){setTimeout(doGlitch,1800);bigEl.addEventListener('click',doGlitch)}
+
+  var nz=$('noise'),NL=['unit 12-7 — ping timeout','incoming 10-31','dispatch: code 4','unit 3-A — signal weak','gps sync ... ok','ch.2 static','10-21 callback requested'];
+  if(!calm)(function nloop(){setTimeout(function(){nz.textContent='> '+NL[Math.floor(Math.random()*NL.length)];nz.classList.add('on');setTimeout(function(){nz.classList.remove('on')},1300);nloop()},3000+Math.random()*3500)})();
+
+  var UN=[
+    {d:'Основа департамента: дежурство на улицах, реагирование на вызовы и первичная работа на месте происшествия.',r:'Прохождение академии, экзамен по радиообмену, 10+ часов в игре.',c:'Старший лейтенант патрульной службы',h:'Ежедневно, 24/7, в три смены',z:'Нарушения ПДД, шум, драки, подозрительные лица, ограбления.'},
+    {d:'Расследование сложных дел: сбор улик, допросы, ордера и работа с прокуратурой.',r:'Звание не ниже сержанта, 40+ часов, собеседование.',c:'Лейтенант отдела расследований',h:'Пн–Сб, 18:00–02:00 по времени сервера',z:'Убийства, серии краж, мошенничество, пропавшие люди.'},
+    {d:'Контроль движения на трассах штата: остановки, погони, оформление ДТП, безопасность дорог.',r:'Права и сданный тест ПДД, 20+ часов в игре.',c:'Сержант дорожного патруля',h:'Ежедневно, 16:00–00:00',z:'Превышение скорости, ДТП, угоны, погони, нетрезвые водители.'},
+    {d:'Особо опасные задержания и операции с повышенным риском. Отбор жёсткий, подготовка серьёзная.',r:'Звание не ниже старшего лейтенанта, 100+ часов, нормативы и поручительство.',c:'Командир спецназа',h:'По тревоге и по плану операций',z:'Захват заложников, вооружённые барикады, штурмы, рискованные аресты.'},
+    {d:'Вертолёты и обзор с высоты: поиск, преследование и координация наземных групп.',r:'Допуск пилота, 60+ часов, радиообмен без замечаний.',c:'Старший пилот департамента',h:'Ежедневно, 17:00–01:00',z:'Погони, поиск пропавших, наблюдение за местом происшествия.'},
+    {d:'Обучение новичков: правила, радиообмен, тактика и стажировка с наставником.',r:'Принятая заявка и пройденное собеседование.',c:'Инструктор академии',h:'Занятия по расписанию в Discord',z:'Тренировки: радиообмен, задержание, остановки, протоколы.'}
+  ],md=$('md'),mLast;
+  function openM(i,f){var u=UN[i];mLast=f;$('mtg').textContent=f.getAttribute('data-n');$('mdt').textContent=f.querySelector('h3').textContent;$('mdd').textContent=u.d;$('mr').textContent=u.r;$('mc').textContent=u.c;$('mh').textContent=u.h;$('mz').textContent=u.z;md.hidden=false;void md.offsetWidth;md.classList.add('open');root.classList.add('lock');$('mx').focus()}
+  function closeM(){if(md.hidden)return;md.classList.remove('open');root.classList.remove('lock');setTimeout(function(){md.hidden=true},calm?0:260);if(mLast)mLast.focus()}
+  document.querySelectorAll('.file').forEach(function(f,i){
+    f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Открыть досье: '+f.querySelector('h3').textContent);
+    f.appendChild(mkEl('span','more','Открыть досье →'));
+    f.onclick=function(){openM(i,f)};f.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openM(i,f)}}});
+  $('mx').onclick=closeM;md.onclick=function(e){if(e.target===md)closeM()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeM();closeNav()}});
+
+  var RK=[['Сержант',20,'радиообмен и тактика патруля','двух сержантов'],['Лейтенант',50,'командование группой и оформление протоколов','лейтенанта'],['Старший лейтенант',90,'ведение дел и работа с отделами','старшего лейтенанта'],['Спецназ',120,'отбор: физподготовка и тактика штурма','командира спецназа'],['Полковник',150,'собеседование с руководством','заместителя шерифа'],['Шериф',0,'назначение решением руководства штата','действующего шерифа']];
+  var rks=document.querySelectorAll('.rank');
+  rks.forEach(function(r,i){
+    var d=mkEl('div','rk-i'),q=RK[i];d.id='rk'+i;
+    d.appendChild(mkEl('div','rn',q?'До звания «'+q[0]+'»':'Высшее звание'));
+    if(q){[['Часы на посту',q[1]+' ч'],['Экзамен',q[2]],['Поручительство',q[3]]].forEach(function(p){var s=mkEl('div');s.appendChild(mkEl('span','k',p[0]));s.appendChild(document.createTextNode(p[1]));d.appendChild(s)})}
+    else d.appendChild(mkEl('div','w','Выше подниматься некуда: вы возглавляете департамент.'));
+    r.appendChild(d);r.tabIndex=0;r.setAttribute('role','button');r.setAttribute('aria-expanded','false');r.setAttribute('aria-controls',d.id);
+    function tg(){var o=!r.classList.contains('open');rks.forEach(function(z){z.classList.remove('open');z.setAttribute('aria-expanded','false')});if(o){r.classList.add('open');r.setAttribute('aria-expanded','true')}}
+    r.onclick=tg;r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}};
+  });
+
+  document.querySelectorAll('.code').forEach(function(c){c.onclick=function(){var f=c.classList.toggle('flip');c.setAttribute('aria-pressed',f?'true':'false')}});
+
+  var CD=[['10-4','Принято'],['10-8','На службе'],['10-7','Вне связи'],['10-20','Ваше местоположение'],['10-33','Срочно нужна помощь'],['Код 3','С сиреной и маячками']];
+  var qz=$('qz'),qa,qi,qsc;
+  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+  function qstart(){qa=shuf(CD);qi=0;qsc=0;qnext()}
+  function qnext(){
+    qz.innerHTML='';var box=mkEl('div','qbox');qz.appendChild(box);
+    if(qi>=qa.length){box.appendChild(mkEl('div','qh','Результат'));box.appendChild(mkEl('div','qq','Правильно '+qsc+' из '+qa.length));var rb=mkEl('button','btn main','Ещё раз');rb.type='button';rb.onclick=qstart;box.appendChild(rb);return}
+    var c=qa[qi],o=shuf([c].concat(shuf(CD.filter(function(z){return z!==c})).slice(0,3)));
+    box.appendChild(mkEl('div','qh','Вопрос '+(qi+1)+' из '+qa.length));
+    box.appendChild(mkEl('div','qq','Что означает «'+c[0]+'»?'));
+    var g2=mkEl('div','qo');g2.setAttribute('role','group');
+    o.forEach(function(z){var b=mkEl('button',null,z[1]);b.type='button';b.onclick=function(){
+      g2.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.textContent===c[1])x.classList.add('ok')});
+      if(z===c)qsc++;else b.classList.add('no');
+      setTimeout(function(){qi++;qnext()},1200)};g2.appendChild(b)});
+    box.appendChild(g2)}
+  $('qb').onclick=qstart;
+
+  var JD=[];try{JD=JSON.parse(localStorage.getItem('cpd-join')||'[]')}catch(e){}
+  var sti=document.querySelectorAll('.step input');
+  function jprog(){var n=0;sti.forEach(function(i){var on=i.checked;i.closest('.step').classList.toggle('done',on);if(on)n++});$('jp').textContent='Пройдено '+n+' из '+sti.length+(n===sti.length?' — добро пожаловать в CPD!':'')}
+  sti.forEach(function(i,k){i.checked=JD.indexOf(k)>-1;i.onchange=function(){var a=[];sti.forEach(function(x,j){if(x.checked)a.push(j)});try{localStorage.setItem('cpd-join',JSON.stringify(a))}catch(e){}jprog()}});
+  jprog();
+
+  var b911=document.querySelector('.contact big');
+  b911.onclick=function(){b911.classList.add('pls');setTimeout(function(){b911.classList.remove('pls')},4000)};
+})();
+</script>
+</body>
+</html>
